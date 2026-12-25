@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <div class="overlay">
+        <!-- الشريط العلوي -->
+        <header class="top-bar">
+            <div class="player-badge">
+                <div class="avatar">A</div>
+                <span class="player-name">Player</span>
+            </div>
+
+            <div class="top-icons">
+                <button type="button" class="icon-btn" title="Settings">⚙️</button>
+                <button type="button" class="icon-btn" title="Sound">🔊</button>
+            </div>
+        </header>
+
+        <!-- العنوان -->
+        <div class="title-box">
+            <h1 class="game-title">
+                <span>ROCK</span>
+                <span class="purple">PAPER</span>
+                <span class="blue">SCISSORS</span>
+            </h1>
+        </div>
+
+        <!-- نتيجة الجولة -->
+        {% if state and state != 0 %}
+        <div class="result-banner {% if state == 'you win' %}win{% elif state == 'you lose' %}lose{% else %}draw{% endif %}">
+            {{ state|upper }}
+        </div>
+        {% endif %}
+
+        <!-- كروت الاختيار -->
+        <form method="post" class="cards-form">
+            {% csrf_token %}
+
+            <button type="submit" name="choice" value="rock" class="card-btn rock">
+                <div class="card-frame">
+                    <img src="{% static 'images/Rock .png' %}" alt="Rock">
+                    <div class="card-label">ROCK</div>
+                </div>
+            </button>
+
+            <button type="submit" name="choice" value="paper" class="card-btn paper">
+                <div class="card-frame">
+                    <img src="{% static 'images/Paper.png' %}" alt="Paper">
+                    <div class="card-label">PAPER</div>
+                </div>
+            </button>
+
+            <button type="submit" name="choice" value="scissors" class="card-btn scissors">
+                <div class="card-frame">
+                    <img src="{% static 'images/Scissors .png' %}" alt="Scissors">
+                    <div class="card-label">SCISSORS</div>
+                </div>
+            </button>
+        </form>
+
+        <!-- التذييل -->
+        <footer class="bottom-prompt">
+            <span class="line"></span>
+            <span class="diamond">◆</span>
+            <p>Choose Your Move</p>
+            <span class="diamond">◆</span>
+            <span class="line"></span>
+        </footer>
+    </div>
+
+</body>
+</html>
